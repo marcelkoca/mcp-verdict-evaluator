@@ -45,9 +45,15 @@ jobs:
               "-----BEGIN " + "PRIVATE KEY-----",
           ]
           combined = re.compile("|".join(re.escape(pattern) for pattern in patterns))
+          scanner_definition_files = {
+              ".github/workflows/ci.yml",
+              "src/mcp_verdict_evaluator/artifact.py",
+          }
           findings = []
           for path in pathlib.Path(".").rglob("*"):
               if path.is_dir() or any(part in {".git", "__pycache__", ".venv", "venv"} for part in path.parts):
+                  continue
+              if path.as_posix() in scanner_definition_files:
                   continue
               text = path.read_text(encoding="utf-8", errors="ignore")
               if combined.search(text):
