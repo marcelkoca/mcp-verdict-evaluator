@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-verdict-evaluator"
+version = "0.1.0"
+description = "Isolated MCP evaluator that emits reviewable MCP Verdict evaluation artifacts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "MCP Verdict" }]
+keywords = ["mcp", "evaluation", "security", "sandbox", "provenance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+mcp-verdict-evaluator = "mcp_verdict_evaluator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_verdict_evaluator"]

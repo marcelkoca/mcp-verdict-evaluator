@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python -m compileall src tests
+      - name: Unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Safety scan for obvious private material
+        run: |
+          python - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          patterns = [
+              "CONCORD_" + "ADMIN_TOKEN",
+              "CONCORD_" + "DATABASE_URL",
+              "RENDER" + "_API",
+              "VERCEL" + "_TOKEN",
+              "NAME" + "CHEAP",
+              "gho_",
+              "ghp_",
+              "github" + "_pat_",
+              "-----BEGIN " + "PRIVATE KEY-----",
+          ]
+          combined = re.compile("|".join(re.escape(pattern) for pattern in patterns))
+          findings = []
+          for path in pathlib.Path(".").rglob("*"):
+              if path.is_dir() or any(part in {".git", "__pycache__", ".venv", "venv"} for part in path.parts):
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              if combined.search(text):
+                  findings.append(str(path))
+          if findings:
+              print("private material patterns found:")
+              print("\n".join(sorted(findings)))
+              sys.exit(1)
+          PY

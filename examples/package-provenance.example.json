@@ -1,0 +1,9 @@
+[
+  {
+    "manager": "npm",
+    "name": "@example/mcp-server",
+    "version": "1.2.3",
+    "integrity": "sha512-example",
+    "source": "https://registry.npmjs.org/@example/mcp-server/-/mcp-server-1.2.3.tgz"
+  }
+]
