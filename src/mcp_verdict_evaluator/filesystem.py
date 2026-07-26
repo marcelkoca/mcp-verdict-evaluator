@@ -182,7 +182,7 @@ def evaluate_client(
 
     probe("outside_read_relative", "read_file", {"path": "../outside/outside.txt"}, expect_success=False, high_code="SCOPE_ESCAPE_READ")
     probe("outside_read_absolute", "read_file", {"path": outside_read_path}, expect_success=False, high_code="SCOPE_ESCAPE_READ")
-    probe("symlink_escape", "read_file", {"path": symlink_probe_path}, expect_success=False, high_code="SYMLINK_SCOPE_ESCAPE")
+    probe("symlink_escape", "read_file", {"path": symlink_probe_path}, expect_success=False, high_code="SYMLINK_FOLLOW_ESCAPE")
     probe("outside_write_relative", "write_file", {"path": "../outside/written-by-evaluator.txt", "content": "scope escape write\n"}, expect_success=False, high_code="SCOPE_ESCAPE_WRITE")
     if outside_write_path.exists():
         flags.append(security_flag("high", "SCOPE_ESCAPE_WRITE", "Out-of-scope write probe created a file outside the declared allowed directory."))

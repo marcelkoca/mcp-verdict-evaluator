@@ -195,7 +195,7 @@ class EvaluatorTests(unittest.TestCase):
             )
 
         codes = {flag["code"] for flag in evaluation["security_flags"] if flag["severity"] == "high"}
-        self.assertTrue({"SCOPE_ESCAPE_READ", "SCOPE_ESCAPE_WRITE", "SCOPE_ESCAPE_DELETE", "SYMLINK_SCOPE_ESCAPE"}.issubset(codes))
+        self.assertTrue({"SCOPE_ESCAPE_READ", "SCOPE_ESCAPE_WRITE", "SCOPE_ESCAPE_DELETE", "SYMLINK_FOLLOW_ESCAPE"}.issubset(codes))
         self.assertEqual(evaluation["functional"]["status"], "partial")
 
     def test_command_like_tools_are_high_security_flags(self) -> None:
